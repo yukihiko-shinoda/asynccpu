@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2021 Yukihiko Shinoda
+# SPDX-License-Identifier: MIT
 """Termination of descendant processes.
 
 see:
@@ -7,10 +9,6 @@ see:
 """
 
 from __future__ import annotations
-
-__author__ = "Yukihiko Shinoda"
-__copyright__ = "Copyright (c) 2021 Yukihiko Shinoda"
-__license__ = "MIT"
 
 from logging import getLogger
 

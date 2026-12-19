@@ -1,8 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2021 Yukihiko Shinoda
+# SPDX-License-Identifier: MIT
 """Model module of process task."""
-
-__author__ = "Yukihiko Shinoda"
-__copyright__ = "Copyright (c) 2021 Yukihiko Shinoda"
-__license__ = "MIT"
 
 from logging import getLogger
 

@@ -1,8 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2021 Yukihiko Shinoda
+# SPDX-License-Identifier: MIT
 """Test for process_terminator.py."""
-
-__author__ = "Yukihiko Shinoda"
-__copyright__ = "Copyright (c) 2021 Yukihiko Shinoda"
-__license__ = "MIT"
 
 from typing import Callable
 

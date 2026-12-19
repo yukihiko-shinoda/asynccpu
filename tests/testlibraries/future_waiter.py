@@ -1,10 +1,8 @@
+# SPDX-FileCopyrightText: Copyright (c) 2021 Yukihiko Shinoda
+# SPDX-License-Identifier: MIT
 """Waits without async/await syntax."""
 
 from __future__ import annotations
-
-__author__ = "Yukihiko Shinoda"
-__copyright__ = "Copyright (c) 2021 Yukihiko Shinoda"
-__license__ = "MIT"
 
 import asyncio
 from typing import TYPE_CHECKING

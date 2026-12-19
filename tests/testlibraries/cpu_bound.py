@@ -1,13 +1,11 @@
+# SPDX-FileCopyrightText: Copyright (c) 2021 Yukihiko Shinoda
+# SPDX-License-Identifier: MIT
 """Cpu bound.
 
 see: https://docs.python.org/3/library/asyncio-eventloop.html#executing-code-in-thread-or-process-pools
 """
 
 from __future__ import annotations
-
-__author__ = "Yukihiko Shinoda"
-__copyright__ = "Copyright (c) 2021 Yukihiko Shinoda"
-__license__ = "MIT"
 
 import logging
 import logging.handlers

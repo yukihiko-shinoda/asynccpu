@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2021 Yukihiko Shinoda
+# SPDX-License-Identifier: MIT
 """Subprocess wrapper for Windows."""
 
 # Reason: Pylint flags the mandatory CPY001 copyright dunders shared with the other Windows-only script
@@ -7,10 +9,6 @@
 # - The duplicate-code (R0801) can't be disabled · Issue #214 · pylint-dev/pylint
 #   https://github.com/pylint-dev/pylint/issues/214
 # pylint: disable=duplicate-code
-__author__ = "Yukihiko Shinoda"
-__copyright__ = "Copyright (c) 2021 Yukihiko Shinoda"
-__license__ = "MIT"
-
 import asyncio
 import ctypes
 from logging import getLogger

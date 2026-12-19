@@ -1,10 +1,8 @@
+# SPDX-FileCopyrightText: Copyright (c) 2021 Yukihiko Shinoda
+# SPDX-License-Identifier: MIT
 """Test stub of terminate_process()."""
 
 from __future__ import annotations
-
-__author__ = "Yukihiko Shinoda"
-__copyright__ = "Copyright (c) 2021 Yukihiko Shinoda"
-__license__ = "MIT"
 
 import multiprocessing
 from multiprocessing import Process
