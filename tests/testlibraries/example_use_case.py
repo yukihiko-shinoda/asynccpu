@@ -29,10 +29,10 @@ if TYPE_CHECKING:
     from logging import LogRecord
 
 
-async def create_example_process_tasks(executor: ProcessTaskPoolExecutor) -> list[Future[str]]:
+async def create_example_process_tasks(executor: ProcessTaskPoolExecutor, number_of_tasks: int) -> list[Future[str]]:
     """Create example process tasks."""
     futures: list[Future[str]] = []
-    for task_id in range(10):
+    for task_id in range(number_of_tasks):
         futures.append(executor.create_process_task(process_cpu_bound, task_id))
         # In case of new window in Windows, this method seems to occupy CPU resource in case when without sleep.
         # Otherwise, this method never releases CPU resource until all of CPU bound process finish.
@@ -45,6 +45,7 @@ async def create_example_process_tasks(executor: ProcessTaskPoolExecutor) -> lis
 async def example_use_case(
     queue_logger: queue.Queue[LogRecord] | None = None,
     configurer: Callable[[], Any] | None = None,
+    number_of_tasks: int = 10,
 ) -> list[str]:
     """Run the example use case of ProcessTaskPoolExecutor for E2E testing."""
     with ProcessTaskPoolExecutor(
@@ -53,7 +54,7 @@ async def example_use_case(
         queue=queue_logger,
         configurer=configurer,
     ) as executor:
-        futures = await create_example_process_tasks(executor)
+        futures = await create_example_process_tasks(executor, number_of_tasks)
         return await asyncio.gather(*futures)
 
 

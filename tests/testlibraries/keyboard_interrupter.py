@@ -28,10 +28,19 @@ if TYPE_CHECKING:
 class ExampleUseCaseForTesting:
     """The example use case tester of ProcessTaskPoolExecutor for E2E testing in case of cancel."""
 
+    # The tasks must be still running when CTRL_C_EVENT is sent SECOND_SLEEP_FOR_TEST_WINDOWS_NEW_WINDOW seconds
+    # after starting them, otherwise there is nothing to interrupt and the test fails.
+    # 10 tasks were not enough since fast GitHub Actions runners finished them in 2.3 seconds.
+    NUMBER_OF_TASKS = 30
+
     def __init__(self) -> None:
         self.manager = Manager()
         self.queue_logger: queue.Queue[LogRecord] = self.manager.Queue(-1)
-        self.coroutine = example_use_case(queue_logger=self.queue_logger, configurer=self.set_log_level_as_debug())
+        self.coroutine = example_use_case(
+            queue_logger=self.queue_logger,
+            configurer=self.set_log_level_as_debug(),
+            number_of_tasks=self.NUMBER_OF_TASKS,
+        )
 
     @staticmethod
     def set_log_level_as_debug() -> None:
