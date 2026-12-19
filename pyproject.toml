@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [dependency-groups]
 dev = [
-    "bump-my-version",
-    "invokelint[basic]>=0.19.0",
-    "pytest-asyncio",
-    "pytest-mock",
-    "pyvelocity; python_version >= '3.9'",
-    "pywin32; sys_platform == 'win32'",
-    "types-psutil",
+  "bump-my-version",
+  "invokelint[basic]>=0.23.0",
+  "pytest-asyncio",
+  "pytest-mock",
+  "pyvelocity; python_version >= '3.9'",
+  "pywin32; sys_platform == 'win32'",
+  "types-psutil",
 ]
 
 [project]
@@ -22,34 +22,35 @@ requires-python = ">=3.8"
 license = {file = "LICENSE"}
 keywords = ["asynccpu", "asyncio", "asynchronous", "processing"]
 authors = [
-    {name = "Yukihiko Shinoda", email = "yuk.hik.future@gmail.com"},
+  {name = "Yukihiko Shinoda", email = "yuk.hik.future@gmail.com"},
 ]
 maintainers = [
-    {name = "Yukihiko Shinoda", email = "yuk.hik.future@gmail.com"},
+  {name = "Yukihiko Shinoda", email = "yuk.hik.future@gmail.com"},
 ]
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
-    "Framework :: AsyncIO",
-    "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
-    "Natural Language :: English",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-    "Programming Language :: Python :: 3.14",
-    "Topic :: Software Development :: Libraries",
-    "Topic :: Software Development :: Libraries :: Python Modules",
-    "Typing :: Typed",
+  "Development Status :: 5 - Production/Stable",
+  "Framework :: AsyncIO",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Natural Language :: English",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Software Development :: Libraries",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
 ]
 dependencies = [
-    # To terminate child processes
-    "psutil",
+  # To terminate child processes
+  "psutil",
 ]
 
 [project.urls]
@@ -78,14 +79,14 @@ replace = '__version__ = "{new_version}"'
 
 [tool.coverage.report]
 exclude_also = [
-    # Assume `if TYPE_CHECKING: ... else: ...` block is covered · Issue #831 · nedbat/coveragepy
-    #   https://github.com/nedbat/coveragepy/issues/831#issuecomment-517778185
-    "if TYPE_CHECKING:",
-    # Pylint will detect instead:
-    # - abstract-method / W0223 - Pylint 2.17.0-dev0 documentation
-    #   https://pylint.readthedocs.io/en/latest/user_guide/messages/warning/abstract-method.html
-    "raise AssertionError",
-    "raise NotImplementedError",
+  # Assume `if TYPE_CHECKING: ... else: ...` block is covered · Issue #831 · nedbat/coveragepy
+  #   https://github.com/nedbat/coveragepy/issues/831#issuecomment-517778185
+  "if TYPE_CHECKING:",
+  # Pylint will detect instead:
+  # - abstract-method / W0223 - Pylint 2.17.0-dev0 documentation
+  #   https://pylint.readthedocs.io/en/latest/user_guide/messages/warning/abstract-method.html
+  "raise AssertionError",
+  "raise NotImplementedError",
 ]
 
 [tool.coverage.run]
@@ -155,8 +156,8 @@ strict = true
 
 [tool.pylint]
 disable = [
-    # We check line length by flake8-bugbear B950.
-    "line-too-long",
+  # We check line length by flake8-bugbear B950.
+  "line-too-long",
 ]
 
 [tool.pylint.basic]
@@ -167,7 +168,7 @@ max-line-length = 119
 
 [tool.pylint.master]
 extension-pkg-whitelist = [
-    "win32api"
+  "win32api"
 ]
 
 [tool.pylint.options]
@@ -178,7 +179,7 @@ min-public-methods = "1"
 
 [tool.pytest.ini_options]
 markers = [
-    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+  "slow: marks tests as slow (deselect with '-m \"not slow\"')",
 ]
 log_cli = true
 log_cli_level = "DEBUG"
@@ -195,44 +196,40 @@ line-length = 119
 # - Bug #2123810 “H301 with long line” : Bugs : hacking
 #   https://bugs.launchpad.net/hacking/+bug/2123810
 external = [
-    # Flake8-Bugbear rules that are preview-only in Ruff aren't run with Ruff's default settings,
-    # so list them to prevent Ruff from judging `# noqa` markers needed for Flake8 as unused.
-    "B043",  # Do not call `delattr` with a constant attribute value
-    "B901",  # Using `yield` and `return {value}` in a generator function can lead to confusing behavior
-    "B903",  # Class could be dataclass or namedtuple
-    "B909",  # Mutation to loop iterable `{name}` during iteration
-    # Not implemented in Ruff; only Flake8-Bugbear detects it.
-    "B950",  # Line too long
-    "DUO",  # dlint
-    "H",  # Openstack/hacking
+  # Flake8-Bugbear rules that are preview-only in Ruff aren't run with Ruff's default settings,
+  # so list them to prevent Ruff from judging `# noqa` markers needed for Flake8 as unused.
+  "B043",  # Do not call `delattr` with a constant attribute value
+  "B901",  # Using `yield` and `return {value}` in a generator function can lead to confusing behavior
+  "B903",  # Class could be dataclass or namedtuple
+  "B909",  # Mutation to loop iterable `{name}` during iteration
+  # Not implemented in Ruff; only Flake8-Bugbear detects it.
+  "B950",  # Line too long
+  "DUO",  # dlint
+  "H",  # Openstack/hacking
 ]
 select = [
-    "ALL",
-    # Compatible with PEP 257 and checkable by Ruff, so there's no need to think about it further:
-    # - Python の関数 docstring 1 行目は命令形にするべき？ (ruff / pydocstyle D401)
-    #   https://zenn.dev/y_shinoda/articles/pydocstyle-d401
-    "D401",  # First line should be in imperative mood
+  "ALL",
+  # Compatible with PEP 257 and checkable by Ruff, so there's no need to think about it further:
+  # - Python の関数 docstring 1 行目は命令形にするべき？ (ruff / pydocstyle D401)
+  #   https://zenn.dev/y_shinoda/articles/pydocstyle-d401
+  "D401",  # First line should be in imperative mood
 ]
 ignore = [
-    # lint.pydocstyle
-    # Reason: Docstring may be missed since docstring-min-length is set.
-    "D101",    # Missing docstring in public class
-    "D102",    # Missing docstring in public method
-    "D103",    # Missing docstring in public function
-    "D105",    # Missing docstring in magic method
-    "D106",    # Missing docstring in public nested class
-    "D107",    # Missing docstring in __init__
-    # Reason: First line may ends with function signature for expression.
-    "D402",    # First line should not be the function’s “signature”
-    # Reason: First line may ends with ":" for expression.
-    "D415",    # First line should end with a period, question mark, or exclamation point
-    # Reason: `Line too long` is checked by flake8-bugbear.
-    "E501",    # Line too long ({width} > {limit})
+  # lint.pydocstyle
+  # Reason: Docstring may be missed since docstring-min-length is set.
+  "D101",    # Missing docstring in public class
+  "D102",    # Missing docstring in public method
+  "D103",    # Missing docstring in public function
+  "D105",    # Missing docstring in magic method
+  "D106",    # Missing docstring in public nested class
+  "D107",    # Missing docstring in __init__
+  # Reason: `Line too long` is checked by flake8-bugbear.
+  "E501",    # Line too long ({width} > {limit})
 ]
 unfixable = [
-    # When fix `return a and b != ""` as `return a and b`, mypy will report warning:
-    #   error: Incompatible return value type (got "Union[Literal[False], str]", expected "bool")  [return-value]
-    "PLC1901",
+  # When fix `return a and b != ""` as `return a and b`, mypy will report warning:
+  #   error: Incompatible return value type (got "Union[Literal[False], str]", expected "bool")  [return-value]
+  "PLC1901",
 ]
 
 [tool.ruff.lint.isort]

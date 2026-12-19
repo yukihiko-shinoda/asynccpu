@@ -1,8 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2021 Yukihiko Shinoda
+# SPDX-License-Identifier: MIT
 """Test libraries."""
-
-__author__ = "Yukihiko Shinoda"
-__copyright__ = "Copyright (c) 2021 Yukihiko Shinoda"
-__license__ = "MIT"
 
 SECOND_SLEEP_FOR_TEST_SHORT = 0.12
 SECOND_SLEEP_FOR_TEST_MIDDLE = 0.25

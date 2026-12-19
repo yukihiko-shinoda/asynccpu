@@ -1,10 +1,9 @@
+# SPDX-FileCopyrightText: Copyright (c) 2021 Yukihiko Shinoda
+# SPDX-License-Identifier: MIT
 """Top-level package for Asynchronous CPU."""
 
 from __future__ import annotations
 
-__author__ = "Yukihiko Shinoda"
-__copyright__ = "Copyright (c) 2021 Yukihiko Shinoda"
-__license__ = "MIT"
 __email__ = "yuk.hik.future@gmail.com"
 __version__ = "1.4.0"
 

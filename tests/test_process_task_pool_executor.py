@@ -1,10 +1,8 @@
+# SPDX-FileCopyrightText: Copyright (c) 2021 Yukihiko Shinoda
+# SPDX-License-Identifier: MIT
 """Tests for `asynccpu` package."""
 
 from __future__ import annotations
-
-__author__ = "Yukihiko Shinoda"
-__copyright__ = "Copyright (c) 2021 Yukihiko Shinoda"
-__license__ = "MIT"
 
 import asyncio
 import os
@@ -235,7 +233,9 @@ class TestProcessTaskPoolExecutor:
     @staticmethod
     @pytest.mark.skipif(sys.platform != "win32", reason="test for Windows only")
     def test_keyboard_interrupt_ctrl_c_new_process_group() -> None:
-        """see:
+        """Ctrl + C should shut down gracefully in new process group on Windows.
+
+        see:
 
         - On Windows, what is the python launcher 'py' doing that lets control-C cross between process groups?
           https://stackoverflow.com/q/42180468/12721873
@@ -265,7 +265,9 @@ class TestProcessTaskPoolExecutor:
 
     @staticmethod
     def simulate_ctrl_c_in_posix(process: Process) -> None:
-        """see:
+        """Send SIGINT to the process and all its descendants, as Ctrl + C does in POSIX.
+
+        see:
 
         - python - Handling keyboard interrupt when using subproccess - Stack Overflow
           https://stackoverflow.com/a/23839524/12721873

@@ -1,14 +1,14 @@
-"""see:
+# SPDX-FileCopyrightText: Copyright (c) 2021 Yukihiko Shinoda
+# SPDX-License-Identifier: MIT
+"""Termination of descendant processes.
+
+see:
 
 - Answer: multiprocess - Python: concurrent.futures How to make it cancelable? - Stack Overflow
-https://stackoverflow.com/a/45515052/12721873
+  https://stackoverflow.com/a/45515052/12721873
 """
 
 from __future__ import annotations
-
-__author__ = "Yukihiko Shinoda"
-__copyright__ = "Copyright (c) 2021 Yukihiko Shinoda"
-__license__ = "MIT"
 
 from logging import getLogger
 

@@ -1,10 +1,8 @@
+# SPDX-FileCopyrightText: Copyright (c) 2021 Yukihiko Shinoda
+# SPDX-License-Identifier: MIT
 """Process task pool executor."""
 
 from __future__ import annotations
-
-__author__ = "Yukihiko Shinoda"
-__copyright__ = "Copyright (c) 2021 Yukihiko Shinoda"
-__license__ = "MIT"
 
 import asyncio
 import sys
@@ -130,7 +128,7 @@ class ProcessTaskFactory:
             self.logger.debug("Send signal: Finish")
 
     def items_dictionary_process(self) -> Iterable[ProcessTask]:
-        """DictProxy often returns not list but single instance when call items()"""
+        """Return process tasks as iterable since DictProxy often returns not list but single instance."""
         items_dictionary_process = self.dictionary_process.values()
         self.logger.debug("type(items_dictionary_process)=%s", type(items_dictionary_process))
         if isinstance(items_dictionary_process, ProcessTask):
@@ -183,7 +181,9 @@ class ProcessTaskManager:
 
 
 class ProcessTaskPoolExecutor(ProcessPoolExecutor):
-    """see:
+    """Process pool executor that runs coroutine functions and can cancel running tasks.
+
+    see:
 
     - Answer: What's the correct way to clean up after an interrupted event loop?
       https://stackoverflow.com/a/30766124/12721873
