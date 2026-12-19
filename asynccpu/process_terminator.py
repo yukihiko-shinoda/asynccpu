@@ -1,7 +1,9 @@
-"""see:
+"""Termination of descendant processes.
+
+see:
 
 - Answer: multiprocess - Python: concurrent.futures How to make it cancelable? - Stack Overflow
-https://stackoverflow.com/a/45515052/12721873
+  https://stackoverflow.com/a/45515052/12721873
 """
 
 from __future__ import annotations
