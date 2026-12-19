@@ -97,7 +97,7 @@ This project uses `uv` as the package manager and `invoke` for task automation.
 
 ## Code Style
 
-- Maximum line length: 119 characters (Ruff/Pylint), 108 for Flake8
+- Maximum line length: 119 characters (Ruff/Pylint), 109 for Flake8
 - Import style: Force single-line imports (`from x import y` not `from x import y, z`)
 - Docstring convention: Google style
 - Type hints: Strict mypy checking enabled
