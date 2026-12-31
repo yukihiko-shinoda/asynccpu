@@ -163,9 +163,6 @@ disable = [
 [tool.pylint.basic]
 docstring-min-length = "7"
 
-[tool.pylint.format]
-max-line-length = 119
-
 [tool.pylint.master]
 extension-pkg-whitelist = [
   "win32api"
